@@ -34,6 +34,7 @@ const elements = {
   categoryFilters: document.getElementById("category-filters"),
   resultsHeading: document.getElementById("results-heading"),
   resetInline: document.getElementById("reset-filters-inline"),
+  ftcDisclosure: document.getElementById("ftc-disclosure"),
   grid: document.getElementById("insights-grid"),
   feedState: document.getElementById("feed-state"),
   feedStateTitle: document.getElementById("feed-state-title"),
@@ -42,16 +43,29 @@ const elements = {
   modal: document.getElementById("insight-modal"),
   modalCategory: document.getElementById("modal-category"),
   modalFeatured: document.getElementById("modal-featured"),
+  modalSponsored: document.getElementById("modal-sponsored"),
   modalTitle: document.getElementById("modal-title"),
   modalDate: document.getElementById("modal-date"),
   modalReadtime: document.getElementById("modal-readtime"),
   modalSummary: document.getElementById("modal-summary"),
   modalDetails: document.getElementById("modal-details"),
+  modalDisclosure: document.getElementById("modal-disclosure"),
   modalTags: document.getElementById("modal-tags"),
+  modalCta: document.getElementById("modal-cta"),
   modalClose: document.getElementById("modal-close"),
   modalDone: document.getElementById("modal-done"),
   modalCopy: document.getElementById("modal-copy"),
 };
+
+function sanitizeHttpsUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return parsed.protocol === "https:" ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
 
 function getCategoryTone(category) {
   return CATEGORY_TONES[category] || "cyan";
@@ -83,6 +97,23 @@ function formatSyncTimestamp(isoString) {
 }
 
 function normalizeFeedItem(raw, index) {
+  const isSponsored = Boolean(raw?.is_sponsored);
+  const sponsorName =
+    typeof raw?.sponsor_name === "string" ? raw.sponsor_name.trim() : "";
+  const affiliateUrl = sanitizeHttpsUrl(raw?.affiliate_url);
+  const ctaLabel =
+    typeof raw?.cta_label === "string" && raw.cta_label.trim()
+      ? raw.cta_label.trim()
+      : sponsorName
+        ? `Explore ${sponsorName}`
+        : "Explore Partner";
+  const disclosureText =
+    typeof raw?.disclosure_text === "string" && raw.disclosure_text.trim()
+      ? raw.disclosure_text.trim()
+      : isSponsored || affiliateUrl
+        ? "Partner link — we may earn a commission at no extra cost to you."
+        : "";
+
   return {
     id: String(raw?.id || `insight-${index + 1}`),
     title: String(raw?.title || "Untitled Insight"),
@@ -95,6 +126,11 @@ function normalizeFeedItem(raw, index) {
       : 3,
     tags: Array.isArray(raw?.tags) ? raw.tags.map(String) : [],
     featured: Boolean(raw?.featured),
+    is_sponsored: isSponsored,
+    sponsor_name: sponsorName,
+    affiliate_url: affiliateUrl,
+    cta_label: ctaLabel,
+    disclosure_text: disclosureText,
   };
 }
 
@@ -125,6 +161,7 @@ function getFilteredItems() {
       item.summary,
       item.details,
       item.category,
+      item.sponsor_name,
       ...item.tags,
     ]
       .join(" ")
@@ -161,6 +198,11 @@ function updateMetrics() {
   elements.syncLabel.textContent = state.loadError
     ? "Feed unavailable"
     : formatSyncTimestamp(state.lastSynced);
+
+  const hasMonetizedItems = state.items.some(
+    (item) => item.is_sponsored || Boolean(item.affiliate_url)
+  );
+  elements.ftcDisclosure.hidden = state.loadError || !hasMonetizedItems;
 }
 
 function renderCategoryPills() {
@@ -198,9 +240,10 @@ function renderCategoryPills() {
 
 function buildInsightCard(item) {
   const article = document.createElement("article");
-  article.className = item.featured
-    ? "insight-card insight-card--featured"
-    : "insight-card";
+  const cardClasses = ["insight-card"];
+  if (item.featured) cardClasses.push("insight-card--featured");
+  if (item.is_sponsored) cardClasses.push("insight-card--sponsored");
+  article.className = cardClasses.join(" ");
   article.dataset.insightId = item.id;
 
   const header = document.createElement("div");
@@ -212,7 +255,14 @@ function buildInsightCard(item) {
   categoryBadge.textContent = item.category;
   header.appendChild(categoryBadge);
 
-  if (item.featured) {
+  if (item.is_sponsored) {
+    const sponsored = document.createElement("span");
+    sponsored.className = "sponsored-badge";
+    sponsored.textContent = item.sponsor_name
+      ? `Sponsored · ${item.sponsor_name}`
+      : "Sponsored";
+    header.appendChild(sponsored);
+  } else if (item.featured) {
     const featured = document.createElement("span");
     featured.className = "featured-badge";
     featured.textContent = "Featured";
@@ -256,15 +306,41 @@ function buildInsightCard(item) {
 
   meta.append(timeEl, sep, readEl);
 
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  if (item.affiliate_url) {
+    const ctaLink = document.createElement("a");
+    ctaLink.className = "affiliate-cta";
+    ctaLink.href = item.affiliate_url;
+    ctaLink.target = "_blank";
+    ctaLink.rel = "sponsored noopener noreferrer";
+    ctaLink.textContent = `${item.cta_label} ↗`;
+    ctaLink.setAttribute(
+      "aria-label",
+      `${item.cta_label} (sponsored external link, opens in new tab)`
+    );
+    actions.appendChild(ctaLink);
+  }
+
   const openBtn = document.createElement("button");
   openBtn.type = "button";
   openBtn.className = "card-open-btn";
   openBtn.textContent = "Read brief";
   openBtn.setAttribute("aria-label", `Read brief: ${item.title}`);
   openBtn.addEventListener("click", () => openInsightModal(item, openBtn));
+  actions.appendChild(openBtn);
 
-  footer.append(meta, openBtn);
-  article.append(header, title, summary, tagList, footer);
+  footer.append(meta, actions);
+
+  if (item.is_sponsored || item.affiliate_url) {
+    const disclosure = document.createElement("p");
+    disclosure.className = "card-disclosure";
+    disclosure.textContent = item.disclosure_text;
+    article.append(header, title, summary, tagList, disclosure, footer);
+  } else {
+    article.append(header, title, summary, tagList, footer);
+  }
 
   return article;
 }
@@ -355,7 +431,16 @@ function openInsightModal(item, triggerEl) {
 
   elements.modalCategory.textContent = item.category;
   elements.modalCategory.dataset.tone = getCategoryTone(item.category);
-  elements.modalFeatured.hidden = !item.featured;
+  elements.modalFeatured.hidden = !item.featured || item.is_sponsored;
+  if (item.is_sponsored) {
+    elements.modalSponsored.textContent = item.sponsor_name
+      ? `Sponsored · ${item.sponsor_name}`
+      : "Sponsored";
+    elements.modalSponsored.hidden = false;
+  } else {
+    elements.modalSponsored.textContent = "";
+    elements.modalSponsored.hidden = true;
+  }
   elements.modalTitle.textContent = item.title;
   elements.modalDate.textContent = formatDate(item.updated_at);
   elements.modalDate.dateTime = item.updated_at;
@@ -371,6 +456,26 @@ function openInsightModal(item, triggerEl) {
     const p = document.createElement("p");
     p.textContent = text;
     elements.modalDetails.appendChild(p);
+  }
+
+  if (item.is_sponsored || item.affiliate_url) {
+    elements.modalDisclosure.textContent = item.disclosure_text;
+    elements.modalDisclosure.hidden = false;
+  } else {
+    elements.modalDisclosure.textContent = "";
+    elements.modalDisclosure.hidden = true;
+  }
+
+  if (item.affiliate_url) {
+    elements.modalCta.href = item.affiliate_url;
+    elements.modalCta.target = "_blank";
+    elements.modalCta.rel = "sponsored noopener noreferrer";
+    elements.modalCta.textContent = `${item.cta_label} ↗`;
+    elements.modalCta.hidden = false;
+  } else {
+    elements.modalCta.removeAttribute("href");
+    elements.modalCta.textContent = "";
+    elements.modalCta.hidden = true;
   }
 
   elements.modalTags.replaceChildren();
