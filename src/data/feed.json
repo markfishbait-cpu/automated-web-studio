@@ -1,5 +1,5 @@
 {
-  "last_automated_sync": "2026-12-05T17:00:00Z",
+  "last_automated_sync": "2026-12-05T18:05:00Z",
   "items": [
     {
       "id": "insight-001",
@@ -99,6 +99,38 @@
       "read_time_min": 5,
       "tags": ["evals", "benchmarks", "mlops"],
       "featured": false
+    },
+    {
+      "id": "partner-001",
+      "title": "Ship Atomic Static Deploys and PR Previews in Seconds With Netlify",
+      "summary": "Connect any Git repository for instant Deploy Previews, declarative security headers, and global edge caching with zero server maintenance.",
+      "details": "Modern static hubs thrive on fast, immutable releases. Netlify automatically builds every pull request into an isolated Deploy Preview URL so engineering and QA teams can verify layout, headers, and feed updates before merging to main.\n\nPair declarative netlify.toml headers with scheduled GitHub Actions to run a fully automated content and release pipeline on a single platform.",
+      "category": "Cloud & Infra",
+      "updated_at": "2026-12-05T15:30:00Z",
+      "read_time_min": 3,
+      "tags": ["netlify", "deploy-previews", "edge-cdn"],
+      "featured": false,
+      "is_sponsored": true,
+      "sponsor_name": "Netlify",
+      "affiliate_url": "https://www.netlify.com/?utm_source=pulse_insights&utm_medium=partner_card",
+      "cta_label": "Explore Netlify",
+      "disclosure_text": "Sponsored partner — we may earn a commission through partner links at no extra cost to you."
+    },
+    {
+      "id": "partner-002",
+      "title": "Prototype Multimodal & Agentic Workflows Fast With the Gemini API",
+      "summary": "Build structured JSON pipelines, long-context document synthesis, and autonomous developer tools with Google's official Gemini API and SDKs.",
+      "details": "From nightly structured feed enrichment to real-time reasoning and multimodal QA, the Gemini API provides unified Python and TypeScript SDKs with strict schema output support.\n\nStart prototyping directly in Google AI Studio with generous developer tiers and seamless promotion into production CI pipelines via environment secrets.",
+      "category": "AI Models",
+      "updated_at": "2026-12-04T12:00:00Z",
+      "read_time_min": 3,
+      "tags": ["gemini-api", "sdk", "multimodal"],
+      "featured": false,
+      "is_sponsored": true,
+      "sponsor_name": "Google AI",
+      "affiliate_url": "https://ai.google.dev/?utm_source=pulse_insights&utm_medium=partner_card",
+      "cta_label": "Try Gemini API",
+      "disclosure_text": "Sponsored partner — partner links are clearly disclosed and never influence organic editorial coverage."
     }
   ]
 }

@@ -14,7 +14,7 @@
     "@type": "CollectionPage",
     "name": "Pulse — AI & Tech Insights Hub",
     "description": "Curated AI & Tech Insights hub covering frontier AI models, agentic systems, cloud infrastructure, and modern web engineering.",
-    "dateModified": "2026-12-05T17:00:00Z"
+    "dateModified": "2026-12-05T18:05:00Z"
   }
   </script>
 </head>
@@ -126,6 +126,17 @@
         </button>
       </div>
 
+      <aside id="ftc-disclosure" class="ftc-disclosure" aria-label="Affiliate and sponsorship disclosure" hidden>
+        <svg class="disclosure-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <p>
+          <strong>Disclosure:</strong> Cards labeled <strong>Sponsored</strong> and outbound partner links may earn Pulse a commission at no extra cost to you. Organic insights remain editorially independent.
+        </p>
+      </aside>
+
       <div id="insights-grid" class="insights-grid" aria-busy="true">
         <div class="skeleton-card" aria-hidden="true"></div>
         <div class="skeleton-card" aria-hidden="true"></div>
@@ -159,6 +170,7 @@
         <div class="modal-badges">
           <span id="modal-category" class="category-badge"></span>
           <span id="modal-featured" class="featured-badge" hidden>Featured</span>
+          <span id="modal-sponsored" class="sponsored-badge" hidden></span>
         </div>
         <button id="modal-close" class="icon-btn" type="button" aria-label="Close insight details">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -177,10 +189,12 @@
         </div>
         <p id="modal-summary" class="modal-lead"></p>
         <div id="modal-details" class="modal-details"></div>
+        <p id="modal-disclosure" class="modal-disclosure" hidden></p>
         <ul id="modal-tags" class="tag-list" aria-label="Insight tags"></ul>
       </div>
 
       <footer class="modal-footer">
+        <a id="modal-cta" class="affiliate-cta" target="_blank" rel="sponsored noopener noreferrer" hidden></a>
         <button id="modal-copy" class="secondary-btn" type="button">Copy permalink</button>
         <button id="modal-done" class="primary-btn" type="button">Close</button>
       </footer>
