@@ -178,6 +178,39 @@ body {
   color: var(--text-secondary);
 }
 
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-primary);
+}
+
+.nav-link--accent {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.nav-link--accent:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff;
+}
+
 .sync-pill {
   display: inline-flex;
   align-items: center;
@@ -1258,6 +1291,13 @@ body {
   gap: 10px;
 }
 
+.upgrade-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .upgrade-cta-btn {
   display: inline-flex;
   align-items: center;
@@ -1320,6 +1360,279 @@ body {
 }
 
 /* ==========================================================================
+   4-Tier Ko-fi Storefront & Free Lead Magnet
+   ========================================================================== */
+
+.storefront-section {
+  margin-top: 64px;
+  padding-top: 44px;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: 84px;
+}
+
+.section-intro {
+  max-width: 66ch;
+  margin-bottom: 28px;
+}
+
+.section-intro h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(19, 26, 44, 0.9), rgba(13, 18, 32, 0.96));
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.tier-card--popular {
+  border-color: rgba(129, 140, 248, 0.52);
+  background:
+    radial-gradient(circle at top right, rgba(129, 140, 248, 0.18), transparent 58%),
+    linear-gradient(180deg, rgba(22, 30, 56, 0.96), rgba(13, 18, 32, 0.98));
+}
+
+.tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: var(--accent-cyan);
+}
+
+.tier-badge--popular {
+  background: rgba(129, 140, 248, 0.22);
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #e0e7ff;
+}
+
+.tier-badge--free {
+  background: rgba(52, 211, 153, 0.15);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #6ee7b7;
+}
+
+.tier-name {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tier-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tier-price {
+  font-size: 1.6rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.tier-price-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tier-goal {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 9, 17, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.tier-goal strong {
+  color: var(--text-primary);
+}
+
+.tier-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  flex: 1;
+}
+
+.tier-cta {
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+}
+
+.storefront-feedback {
+  margin-top: 16px;
+}
+
+/* Free Lead Magnet (Netlify Forms) */
+.lead-magnet-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 40px;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  background:
+    radial-gradient(circle at top left, rgba(52, 211, 153, 0.12), transparent 52%),
+    linear-gradient(180deg, rgba(16, 24, 42, 0.94), rgba(11, 16, 28, 0.98));
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 84px;
+}
+
+.lead-magnet-copy h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.lead-magnet-copy p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.lead-magnet-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.lead-magnet-panel {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 10, 18, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.lead-magnet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+  outline: none;
+}
+
+.lead-submit-btn {
+  width: 100%;
+}
+
+.form-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--accent-emerald);
+}
+
+.lead-unlocked {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lead-unlocked-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lead-unlocked-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.checklist-preview {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.lead-unlocked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 
@@ -1357,10 +1670,24 @@ body {
    Responsive Adjustments (Mobile 375px–860px)
    ========================================================================== */
 
+@media (max-width: 1040px) {
+  .tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .lead-magnet-section {
+    grid-template-columns: 1fr;
   }
 
   .arch-flow {
@@ -1369,6 +1696,9 @@ body {
 }
 
 @media (max-width: 640px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
+  }
   .header-inner {
     flex-wrap: wrap;
   }

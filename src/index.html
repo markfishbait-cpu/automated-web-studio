@@ -14,7 +14,7 @@
     "@type": "CollectionPage",
     "name": "Pulse Playbooks — AI Workflow & Prompt Hub for Solo Agencies & Freelance Consultants",
     "description": "Interactive proof-of-concept AI workflows, architecture diagrams, free copyable prompt/config snippets, and turnkey execution kits for weekly client reporting, lead intake triage, proposal drafting, and invoice follow-up.",
-    "dateModified": "2026-12-05T21:00:00Z"
+    "dateModified": "2026-12-05T21:20:00Z"
   }
   </script>
 </head>
@@ -36,6 +36,12 @@
           <span class="brand-tag">AI Workflows for Solo Agencies &amp; Consultants</span>
         </div>
       </div>
+
+      <nav class="header-nav" aria-label="Primary sections">
+        <a class="nav-link" href="#insights-section">Playbooks</a>
+        <a class="nav-link" href="#storefront-section">Ko-fi Kits</a>
+        <a class="nav-link nav-link--accent" href="#lead-magnet-section">Free Starter Pack</a>
+      </nav>
 
       <div class="sync-pill" id="sync-status" aria-live="polite">
         <span class="sync-dot" aria-hidden="true"></span>
@@ -155,6 +161,96 @@
         <button id="feed-state-action" class="primary-btn" type="button">Reset filters</button>
       </div>
     </section>
+
+    <section id="storefront-section" class="storefront-section" aria-labelledby="storefront-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Direct Packaging &amp; Ko-fi Storefront</p>
+        <h2 id="storefront-heading">Start free, fix one bottleneck today, or deploy the full agency stack.</h2>
+        <p class="section-subtitle">
+          Sold directly through this site and Ko-fi—one-time digital bundles with zero SaaS lock-in, subscriptions, or complex billing overhead.
+        </p>
+      </div>
+
+      <div id="storefront-tiers" class="tiers-grid" aria-label="Playbook kit tiers"></div>
+      <p id="storefront-feedback" class="upgrade-feedback storefront-feedback" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section id="lead-magnet-section" class="lead-magnet-section" aria-labelledby="lead-magnet-heading">
+      <div class="lead-magnet-copy">
+        <span class="tier-badge tier-badge--free">Free Lead Magnet &middot; $0</span>
+        <h2 id="lead-magnet-heading">Get the 1-Page Workflow Architecture Checklist + 3 Core Starter Prompts.</h2>
+        <p>
+          Validate the system with a fast first win before buying a kit. Enter your email to unlock the checklist and copyable starter prompts immediately—plus download the Markdown starter pack.
+        </p>
+        <ul class="lead-magnet-bullets">
+          <li><strong>1-Page Architecture Checklist:</strong> Trigger &rarr; Source of Truth &rarr; AI Step &rarr; Human Review Gate &rarr; Output</li>
+          <li><strong>3 Core Starter Prompts:</strong> Friday Client KPI Brief, Strict JSON Lead Qualifier, and Scope-Creep Reply</li>
+          <li><strong>Zero Spam:</strong> Delivered cleanly via Netlify Forms; instant unlock right in your browser</li>
+        </ul>
+      </div>
+
+      <div class="lead-magnet-panel">
+        <form
+          id="lead-magnet-form"
+          name="lead-magnet"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="lead-magnet-form"
+        >
+          <input type="hidden" name="form-name" value="lead-magnet">
+          <input type="hidden" name="subject" value="New Free Lead Magnet signup on %{siteName}">
+          <p class="sr-only">
+            <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field"></label>
+          </p>
+
+          <div class="form-group">
+            <label for="lead-email">Work email</label>
+            <input
+              id="lead-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@soloagency.com"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="lead-focus">Biggest bottleneck right now</label>
+            <select id="lead-focus" name="workflow_focus">
+              <option value="Weekly Client Reporting">Weekly Client Reporting</option>
+              <option value="Lead Intake Triage">Lead Intake Triage</option>
+              <option value="Proposal Drafting">Proposal Drafting</option>
+              <option value="Invoice Follow-Up">Invoice Follow-Up</option>
+            </select>
+          </div>
+
+          <button id="lead-submit-btn" class="upgrade-cta-btn lead-submit-btn" type="submit">
+            Unlock Free Starter Pack ($0)
+          </button>
+          <p id="lead-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div id="lead-magnet-unlocked" class="lead-unlocked" hidden>
+          <div class="lead-unlocked-head">
+            <span class="timesaved-badge">Unlocked</span>
+            <h3>Your Free Starter Pack Is Ready</h3>
+          </div>
+          <ol class="checklist-preview">
+            <li><strong>Trigger:</strong> Pick one deterministic schedule or webhook (never run ad-hoc).</li>
+            <li><strong>Source of Truth:</strong> Normalize metrics, rate cards, or invoices into strict JSON first.</li>
+            <li><strong>AI Processing Step:</strong> Constrain output format, word count, and missing-data rules.</li>
+            <li><strong>Human Review Gate:</strong> Route drafts to Slack/Gmail for 2-minute sign-off before sending.</li>
+            <li><strong>Final Output:</strong> Archive every approved brief, proposal, or reminder automatically.</li>
+          </ol>
+          <div class="lead-unlocked-actions">
+            <button id="download-starter-pack" class="primary-btn" type="button">Download Starter Pack (.md)</button>
+            <button id="copy-starter-pack" class="secondary-btn" type="button">Copy 3 Starter Prompts</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -247,8 +343,11 @@
           </div>
           <ul id="modal-kit-deliverables" class="upgrade-deliverables"></ul>
           <div class="upgrade-actions">
-            <a id="modal-kit-link" class="upgrade-cta-btn" target="_blank" rel="noopener noreferrer" hidden></a>
-            <button id="modal-kit-action" class="upgrade-cta-btn" type="button" hidden></button>
+            <div class="upgrade-cta-row">
+              <a id="modal-kit-link" class="upgrade-cta-btn" target="_blank" rel="noopener noreferrer" hidden></a>
+              <button id="modal-kit-action" class="upgrade-cta-btn" type="button" hidden></button>
+              <button id="modal-vault-jump" class="secondary-btn" type="button">Or bundle in Vault ($59–$79) &rarr;</button>
+            </div>
             <p id="modal-kit-feedback" class="upgrade-feedback" role="status" aria-live="polite" hidden></p>
           </div>
         </section>

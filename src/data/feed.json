@@ -1,5 +1,87 @@
 {
-  "last_automated_sync": "2026-12-05T21:00:00Z",
+  "last_automated_sync": "2026-12-05T21:20:00Z",
+  "storefront": {
+    "platform": "Ko-fi",
+    "kofi_base_url": "",
+    "tiers": [
+      {
+        "id": "tier-lead-magnet",
+        "name": "Free Lead Magnet",
+        "price": "$0",
+        "price_note": "Email signup",
+        "badge": "Start Free",
+        "highlighted": false,
+        "what_is_inside": "1-page Workflow Architecture Checklist + 3 core starter prompts",
+        "buyer_goal": "Quick validation and a fast first win",
+        "deliverables": [
+          "1-page Workflow Architecture Checklist (Trigger → Review Gate → Output)",
+          "3 core starter prompts (Client Reporting, Lead Triage & Scope Shield)",
+          "Instant browser unlock + downloadable Markdown starter pack"
+        ],
+        "cta_label": "Get Free Starter Pack",
+        "cta_type": "lead_magnet",
+        "kofi_path": "",
+        "kofi_url": ""
+      },
+      {
+        "id": "tier-single-kit",
+        "name": "Single Playbook Kit",
+        "price": "$19–$39",
+        "price_note": "One-time via Ko-fi Shop",
+        "badge": "Fast Fix",
+        "highlighted": false,
+        "what_is_inside": "Complete PDF SOP + tested prompt chain + importable blueprint (Make/n8n/Zapier JSON or GitHub Actions YAML)",
+        "buyer_goal": "Solve one urgent bottleneck this afternoon",
+        "deliverables": [
+          "Complete PDF SOP + tested multi-step prompt chain",
+          "Importable blueprint (Make, n8n, Zapier JSON or GitHub Actions YAML)",
+          "Edge-case handlers for missing metrics & client-reply safety"
+        ],
+        "cta_label": "Buy Single Kit on Ko-fi",
+        "cta_type": "kofi",
+        "kofi_path": "/shop",
+        "kofi_url": ""
+      },
+      {
+        "id": "tier-department-vault",
+        "name": "Role / Department Vault",
+        "price": "$59–$79",
+        "price_note": "One-time via Ko-fi Shop",
+        "badge": "Most Popular",
+        "highlighted": true,
+        "what_is_inside": "5–8 connected workflows (e.g., the full Client Onboarding & Reporting Stack) + troubleshooting guide",
+        "buyer_goal": "Automate an entire recurring function",
+        "deliverables": [
+          "5–8 connected workflows across Reporting, Triage, Proposals & Billing",
+          "Shared JSON schemas, rate-card YAML & human review gate templates",
+          "Troubleshooting guide for API limits, edge cases & prompt drift"
+        ],
+        "cta_label": "Get the Vault on Ko-fi",
+        "cta_type": "kofi",
+        "kofi_path": "/shop",
+        "kofi_url": ""
+      },
+      {
+        "id": "tier-turnkey-setup",
+        "name": "Turnkey System Setup",
+        "price": "$120–$250+",
+        "price_note": "Ko-fi Commission / Bundle",
+        "badge": "Done-With-You",
+        "highlighted": false,
+        "what_is_inside": "Complete multi-agent repository/workflow bundle + recorded walkthrough + async setup support",
+        "buyer_goal": "Skip trial-and-error and deploy fast",
+        "deliverables": [
+          "Complete multi-agent repository & automated CI/CD workflow bundle",
+          "Recorded walkthrough covering deployment, secrets & customization",
+          "Async setup support to wire into your live agency stack"
+        ],
+        "cta_label": "Book Setup on Ko-fi",
+        "cta_type": "kofi",
+        "kofi_path": "/commissions",
+        "kofi_url": ""
+      }
+    ]
+  },
   "items": [
     {
       "id": "playbook-001",
@@ -32,14 +114,14 @@
       "upgrade_kit": {
         "name": "Weekly Client Reporting Execution Kit",
         "price": "$39 one-time",
-        "tagline": "Drop-in multi-file automation kit with live dashboard connectors, fallback guards, and client approval routing.",
+        "tagline": "Single Playbook Kit via Ko-fi: complete PDF SOP, tested prompt chain, and importable JSON/YAML blueprints.",
         "deliverables": [
-          "GA4, Meta Ads & Notion JSON normalizer scripts with missing-metric edge-case handling",
-          "Import-ready YAML & JSON workflow blueprints (Make, n8n & GitHub Actions)",
-          "Human-in-the-loop Slack & Gmail approval gate templates",
-          "15-minute agency onboarding & white-label setup guide"
+          "Complete PDF SOP + tested multi-step KPI synthesis prompt chain",
+          "Importable Make, n8n, Zapier JSON & GitHub Actions YAML blueprints",
+          "Missing-metric & zero-traffic edge-case fallback handlers",
+          "Human-in-the-loop Slack & Gmail approval gate templates"
         ],
-        "cta_label": "Get the Complete Reporting Kit — $39",
+        "cta_label": "Get Single Kit on Ko-fi — $39",
         "cta_url": ""
       }
     },
@@ -73,15 +155,15 @@
       },
       "upgrade_kit": {
         "name": "Lead Intake & Triage Router Kit",
-        "price": "$49 one-time",
-        "tagline": "Complete intake classifier, spam/edge-case filter, CRM sync blueprints, and 3-tier reply library.",
+        "price": "$39 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, strict JSON triage prompt chain, and importable CRM blueprints.",
         "deliverables": [
-          "Strict-schema classification prompts + spam/incomplete-form fallback logic",
-          "JSON/YAML blueprints for Netlify Forms, HubSpot, Notion CRM & Gmail",
-          "Calendly handoff & polite referral decline templates",
-          "Step-by-step calibration guide to tune your ICP score thresholds"
+          "Complete PDF SOP + strict-schema classification prompt chain",
+          "Importable Make/n8n/Zapier JSON blueprints for Netlify Forms, Notion & HubSpot",
+          "Spam, missing-budget & ambiguous-inquiry edge-case filters",
+          "Calendly handoff & polite referral decline reply templates"
         ],
-        "cta_label": "Get the Lead Triage Kit — $49",
+        "cta_label": "Get Single Kit on Ko-fi — $39",
         "cta_url": ""
       }
     },
@@ -115,15 +197,15 @@
       },
       "upgrade_kit": {
         "name": "Proposal & SOW Engine Execution Kit",
-        "price": "$59 one-time",
-        "tagline": "End-to-end transcript-to-proposal pipeline with rate-card YAML, scope-guardrail clauses, and Doc/PDF export.",
+        "price": "$39 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, 3-tier pricing prompt chain, rate-card YAML, and Doc/PDF export blueprint.",
         "deliverables": [
-          "Modular rate-card YAML & scope-protection clause library",
-          "Multi-step prompt chain separating discovery audit from pricing math",
-          "Edge-case handlers for ambiguous timelines and multi-stakeholder calls",
-          "Google Docs / PandaDoc / Markdown-to-PDF export blueprint & setup guide"
+          "Complete PDF SOP + multi-step transcript-to-SOW prompt chain",
+          "Modular rate-card YAML & scope-protection exclusion clause library",
+          "Importable Make/n8n JSON & GitHub Actions YAML export blueprints",
+          "Edge-case guards for multi-stakeholder calls & unconfirmed dates"
         ],
-        "cta_label": "Get the Proposal Engine Kit — $59",
+        "cta_label": "Get Single Kit on Ko-fi — $39",
         "cta_url": ""
       }
     },
@@ -157,15 +239,15 @@
       },
       "upgrade_kit": {
         "name": "Cash-Flow Recovery Follow-Up Kit",
-        "price": "$39 one-time",
-        "tagline": "Automated AR scanner, tone-tested email templates, client-reply pause guards, and Stripe/FreshBooks blueprints.",
+        "price": "$29 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, escalating tone prompt chain, and importable AR workflow blueprints.",
         "deliverables": [
-          "Stripe, QuickBooks & CSV invoice-aging normalizer + partial-payment edge handling",
-          "YAML escalation rules & 9 relationship-safe prompt templates",
-          "Auto-pause safety guard when an unread client thread is detected",
-          "Complete setup walkthrough with Gmail & Slack approval buttons"
+          "Complete PDF SOP + 9 relationship-safe Day 3/10/21 prompt templates",
+          "Importable Make/n8n/Zapier JSON & GitHub Actions YAML blueprints",
+          "Auto-pause safety guard when an unread client reply exists",
+          "Partial-payment & net-30 exception edge-case handlers"
         ],
-        "cta_label": "Get the Invoice Follow-Up Kit — $39",
+        "cta_label": "Get Single Kit on Ko-fi — $29",
         "cta_url": ""
       }
     },
@@ -199,15 +281,15 @@
       },
       "upgrade_kit": {
         "name": "Async Retainer Digest Kit",
-        "price": "$29 one-time",
-        "tagline": "Transcript watcher, privacy-redaction guardrails, and Notion/Email client update blueprints.",
+        "price": "$19 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, privacy-redaction prompt chain, and Notion/Gmail JSON blueprints.",
         "deliverables": [
-          "Loom/Whisper transcript parser with PII & internal-rate redaction guard",
-          "JSON/YAML blueprints for Notion client portals & Gmail drafts",
-          "Multi-client routing config for managing 5–15 active retainers",
-          "10-minute setup checklist and sample test transcripts"
+          "Complete PDF SOP + internal-jargon & rate-redaction prompt chain",
+          "Importable Make/n8n JSON blueprints for Notion portals & Gmail drafts",
+          "Multi-client retainer routing YAML config (5–15 active accounts)",
+          "Sample Loom transcripts & 10-minute setup checklist"
         ],
-        "cta_label": "Get the Async Digest Kit — $29",
+        "cta_label": "Get Single Kit on Ko-fi — $19",
         "cta_url": ""
       }
     },
@@ -241,15 +323,15 @@
       },
       "upgrade_kit": {
         "name": "Pre-Call Research Dossier Kit",
-        "price": "$39 one-time",
-        "tagline": "Cal.com/Calendly webhook workflow that drops a vetted research brief into Slack and Notion 10 minutes after booking.",
+        "price": "$29 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, Cal.com/Calendly webhook blueprint, and diagnostic prompt packs.",
         "deliverables": [
-          "Booking webhook parser + URL fetch timeout & fallback handlers",
-          "n8n / Make JSON blueprints with Notion & Slack formatting",
-          "Customizable diagnostic prompt packs (Dev, Design, Growth & AI agencies)",
-          "Setup guide with sample prospect payloads"
+          "Complete PDF SOP + 4 vertical diagnostic prompt packs",
+          "Importable n8n/Make JSON blueprints with Slack & Notion cards",
+          "URL timeout, JS-heavy site & missing-domain fallback handlers",
+          "Sample webhook payloads & quick calibration checklist"
         ],
-        "cta_label": "Get the Research Dossier Kit — $39",
+        "cta_label": "Get Single Kit on Ko-fi — $29",
         "cta_url": ""
       }
     },
@@ -283,15 +365,15 @@
       },
       "upgrade_kit": {
         "name": "Scope-Shield Change Order Kit",
-        "price": "$29 one-time",
-        "tagline": "Instant SOW diff prompt suite, change-order templates, and Slack/Email automation blueprints.",
+        "price": "$19 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, SOW diff prompt chain, and Slack/Email change-order blueprint.",
         "deliverables": [
-          "SOW clause matcher + ambiguous-request clarification edge handler",
-          "5 battle-tested client reply tone presets (Enterprise to Startup)",
-          "Auto-numbered Change Order Markdown/PDF generator blueprint",
-          "Quick-start consultant playbook for protecting retainer margins"
+          "Complete PDF SOP + SOW clause matcher prompt chain",
+          "5 battle-tested client reply tone presets (Startup to Enterprise)",
+          "Importable Make/Zapier JSON & Markdown-to-PDF change-order blueprint",
+          "Ambiguous-request clarification edge handler & margin checklist"
         ],
-        "cta_label": "Get the Scope-Shield Kit — $29",
+        "cta_label": "Get Single Kit on Ko-fi — $19",
         "cta_url": ""
       }
     },
@@ -325,15 +407,15 @@
       },
       "upgrade_kit": {
         "name": "Milestone-to-Invoice Automation Kit",
-        "price": "$39 one-time",
-        "tagline": "Deterministic milestone billing blueprints with currency-safe JSON validation and Stripe draft staging.",
+        "price": "$29 one-time",
+        "tagline": "Single Playbook Kit via Ko-fi: PDF SOP, integer-cent JSON mapper, and Notion/Linear → Stripe blueprint.",
         "deliverables": [
-          "Contract-to-invoice JSON mapper with strict integer-cent validation",
-          "Notion/Linear → Stripe & QuickBooks draft invoice blueprints",
-          "Duplicate-invoice prevention & split-retainer edge-case logic",
-          "Setup guide with webhook testing payloads"
+          "Complete PDF SOP + currency-safe integer-cent billing mapper",
+          "Importable Make/n8n JSON blueprints for Notion/Linear → Stripe drafts",
+          "Duplicate-invoice prevention & split-retainer edge-case handlers",
+          "Webhook test payloads & 15-minute billing verification guide"
         ],
-        "cta_label": "Get the Milestone Billing Kit — $39",
+        "cta_label": "Get Single Kit on Ko-fi — $29",
         "cta_url": ""
       }
     },

@@ -15,6 +15,7 @@ const CATEGORY_TONES = {
 
 const state = {
   items: [],
+  storefront: null,
   lastSynced: null,
   activeCategory: "All",
   searchQuery: "",
@@ -23,6 +24,34 @@ const state = {
   activeInsight: null,
   lastTriggerEl: null,
 };
+
+const STARTER_PACK_MARKDOWN = `# Pulse Playbooks — Free Starter Pack (Solo Agencies & Freelance Consultants)
+
+## 1-Page Workflow Architecture Checklist
+1. Trigger: Use a deterministic schedule (e.g., Friday 08:30 cron) or webhook (Netlify Forms, Calendly, Notion) — never rely on memory.
+2. Source of Truth: Normalize raw metrics, rate cards, or invoice statuses into one clean JSON object before calling any LLM.
+3. AI Processing Step: Constrain format, word count, tone, and explicit missing-data markers (e.g., [DATA PENDING]) so outputs never hallucinate.
+4. Human Review Gate: Route every client-facing draft to Slack or Gmail drafts for a 2-minute approval before sending.
+5. Final Output: Send the approved deliverable and append a timestamped log for auditability.
+
+---
+
+## Core Starter Prompt 1 — Friday Client KPI Brief
+ROLE: Senior Agency Account Strategist writing a concise Friday update.
+INPUT: {{weekly_metrics_json}}
+RULES:
+- Open with Status Verdict: [GREEN | AMBER | RED] based on week-over-week conversion delta.
+- Bullet the top 3 KPIs with exact numbers and % change.
+- List 2 wins shipped this week and 1 clear risk or blocker.
+- Close with 3 next-week priorities and any decision needed from the client (under 220 words).
+
+## Core Starter Prompt 2 — Strict JSON Lead Qualifier
+Classify {{inquiry_text}} against min_budget_usd=4000 and return JSON:
+{"fit_tier":"A_BOOK_CALL|B_ASK_CLARIFYING|C_POLITE_DECLINE","detected_budget":"string","missing_info_questions":[],"draft_reply":"under 110 words"}
+
+## Core Starter Prompt 3 — Tactful Scope-Creep Reply
+Compare {{new_request_text}} against {{signed_sow_deliverables}}. If out of scope, draft a warm reply offering Option A (Change Order +$X / +Y days) or Option B (Swap an equal-effort deliverable from this sprint at $0 extra).
+`;
 
 const elements = {
   syncLabel: document.getElementById("sync-label"),
@@ -68,6 +97,7 @@ const elements = {
   modalKitDeliverables: document.getElementById("modal-kit-deliverables"),
   modalKitLink: document.getElementById("modal-kit-link"),
   modalKitAction: document.getElementById("modal-kit-action"),
+  modalVaultJump: document.getElementById("modal-vault-jump"),
   modalKitFeedback: document.getElementById("modal-kit-feedback"),
   modalDisclosure: document.getElementById("modal-disclosure"),
   modalTags: document.getElementById("modal-tags"),
@@ -75,7 +105,30 @@ const elements = {
   modalClose: document.getElementById("modal-close"),
   modalDone: document.getElementById("modal-done"),
   modalCopy: document.getElementById("modal-copy"),
+  storefrontTiers: document.getElementById("storefront-tiers"),
+  storefrontFeedback: document.getElementById("storefront-feedback"),
+  leadMagnetForm: document.getElementById("lead-magnet-form"),
+  leadEmail: document.getElementById("lead-email"),
+  leadSubmitBtn: document.getElementById("lead-submit-btn"),
+  leadFormStatus: document.getElementById("lead-form-status"),
+  leadUnlocked: document.getElementById("lead-magnet-unlocked"),
+  downloadStarterPack: document.getElementById("download-starter-pack"),
+  copyStarterPack: document.getElementById("copy-starter-pack"),
 };
+
+function resolveKofiUrl(explicitUrl, pathSuffix = "") {
+  const direct = sanitizeHttpsUrl(explicitUrl);
+  if (direct) return direct;
+  const base = sanitizeHttpsUrl(state.storefront?.kofi_base_url);
+  if (!base) return null;
+  try {
+    const cleanBase = base.replace(/\/+$/, "");
+    const suffix = typeof pathSuffix === "string" ? pathSuffix : "";
+    return sanitizeHttpsUrl(`${cleanBase}${suffix}`);
+  } catch {
+    return base;
+  }
+}
 
 function sanitizeHttpsUrl(rawUrl) {
   if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
@@ -551,6 +604,106 @@ function renderFeed() {
   elements.grid.replaceChildren(fragment);
 }
 
+function renderStorefrontTiers() {
+  const tiers = Array.isArray(state.storefront?.tiers) ? state.storefront.tiers : [];
+  elements.storefrontTiers.replaceChildren();
+  elements.storefrontFeedback.hidden = true;
+
+  if (tiers.length === 0) return;
+
+  const fragment = document.createDocumentFragment();
+
+  for (const tier of tiers) {
+    const card = document.createElement("article");
+    card.className = tier.highlighted ? "tier-card tier-card--popular" : "tier-card";
+    card.dataset.tierId = String(tier.id || "");
+
+    const head = document.createElement("div");
+    head.className = "tier-head";
+
+    const badge = document.createElement("span");
+    const badgeClass =
+      tier.cta_type === "lead_magnet"
+        ? "tier-badge tier-badge--free"
+        : tier.highlighted
+          ? "tier-badge tier-badge--popular"
+          : "tier-badge";
+    badge.className = badgeClass;
+    badge.textContent = String(tier.badge || "Tier");
+    head.appendChild(badge);
+
+    const name = document.createElement("h3");
+    name.className = "tier-name";
+    name.textContent = String(tier.name || "");
+
+    const priceRow = document.createElement("div");
+    priceRow.className = "tier-price-row";
+
+    const price = document.createElement("span");
+    price.className = "tier-price";
+    price.textContent = String(tier.price || "");
+
+    const priceNote = document.createElement("span");
+    priceNote.className = "tier-price-note";
+    priceNote.textContent = String(tier.price_note || "");
+    priceRow.append(price, priceNote);
+
+    const goal = document.createElement("p");
+    goal.className = "tier-goal";
+    const goalLabel = document.createElement("strong");
+    goalLabel.textContent = "Goal: ";
+    goal.append(goalLabel, document.createTextNode(String(tier.buyer_goal || "")));
+
+    const list = document.createElement("ul");
+    list.className = "tier-list";
+    const deliverables = Array.isArray(tier.deliverables) ? tier.deliverables : [];
+    for (const itemText of deliverables) {
+      const li = document.createElement("li");
+      li.textContent = String(itemText);
+      list.appendChild(li);
+    }
+
+    let ctaEl;
+    if (tier.cta_type === "lead_magnet") {
+      ctaEl = document.createElement("a");
+      ctaEl.className = "secondary-btn tier-cta";
+      ctaEl.href = "#lead-magnet-section";
+      ctaEl.textContent = String(tier.cta_label || "Get Free Starter Pack");
+      ctaEl.addEventListener("click", () => {
+        setTimeout(() => elements.leadEmail?.focus(), 150);
+      });
+    } else {
+      const resolvedUrl = resolveKofiUrl(tier.kofi_url, tier.kofi_path);
+      if (resolvedUrl) {
+        ctaEl = document.createElement("a");
+        ctaEl.className = tier.highlighted
+          ? "upgrade-cta-btn tier-cta"
+          : "primary-btn tier-cta";
+        ctaEl.href = resolvedUrl;
+        ctaEl.target = "_blank";
+        ctaEl.rel = "noopener noreferrer";
+        ctaEl.textContent = `${tier.cta_label || "Open Ko-fi Shop"} ↗`;
+      } else {
+        ctaEl = document.createElement("button");
+        ctaEl.type = "button";
+        ctaEl.className = tier.highlighted
+          ? "upgrade-cta-btn tier-cta"
+          : "primary-btn tier-cta";
+        ctaEl.textContent = String(tier.cta_label || "Connect Ko-fi Storefront");
+        ctaEl.addEventListener("click", () => {
+          elements.storefrontFeedback.textContent = `Ko-fi storefront ready to connect: set storefront.kofi_base_url (e.g., https://ko-fi.com/yourhandle) or "${tier.id}.kofi_url" in src/data/feed.json to enable live checkout for ${tier.name} (${tier.price}).`;
+          elements.storefrontFeedback.hidden = false;
+        });
+      }
+    }
+
+    card.append(head, name, priceRow, goal, list, ctaEl);
+    fragment.appendChild(card);
+  }
+
+  elements.storefrontTiers.replaceChildren(fragment);
+}
+
 function openInsightModal(item, triggerEl) {
   state.activeInsight = item;
   state.lastTriggerEl = triggerEl || document.activeElement;
@@ -646,8 +799,12 @@ function openInsightModal(item, triggerEl) {
       elements.modalKitDeliverables.appendChild(li);
     }
 
-    if (kit.cta_url) {
-      elements.modalKitLink.href = kit.cta_url;
+    const kitCheckoutUrl = item.is_sponsored
+      ? kit.cta_url
+      : resolveKofiUrl(kit.cta_url, "/shop");
+
+    if (kitCheckoutUrl) {
+      elements.modalKitLink.href = kitCheckoutUrl;
       elements.modalKitLink.textContent = `${kit.cta_label} ↗`;
       elements.modalKitLink.rel = item.is_sponsored
         ? "sponsored noopener noreferrer"
@@ -661,6 +818,7 @@ function openInsightModal(item, triggerEl) {
       elements.modalKitAction.hidden = false;
     }
 
+    elements.modalVaultJump.hidden = item.is_sponsored;
     elements.modalUpgradeSection.hidden = false;
   } else {
     elements.modalUpgradeSection.hidden = true;
@@ -732,8 +890,68 @@ async function copyFreeSnippet() {
 function handleKitActionClick() {
   const kit = state.activeInsight?.upgrade_kit;
   if (!kit) return;
-  elements.modalKitFeedback.textContent = `Checkout link ready to connect: add your Stripe Payment Link or Gumroad URL to "${state.activeInsight.id}.upgrade_kit.cta_url" in src/data/feed.json to start selling ${kit.name} (${kit.price}).`;
+  elements.modalKitFeedback.textContent = `Ko-fi Shop ready to connect: add your Ko-fi URL to "storefront.kofi_base_url" (or "${state.activeInsight.id}.upgrade_kit.cta_url") in src/data/feed.json to sell ${kit.name} (${kit.price}) directly.`;
   elements.modalKitFeedback.hidden = false;
+}
+
+async function handleLeadMagnetSubmit(event) {
+  event.preventDefault();
+  if (!elements.leadMagnetForm.reportValidity()) return;
+
+  elements.leadSubmitBtn.disabled = true;
+  elements.leadSubmitBtn.textContent = "Unlocking…";
+  elements.leadFormStatus.hidden = true;
+
+  const body = new URLSearchParams(new FormData(elements.leadMagnetForm)).toString();
+  const isLocalhost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+
+  try {
+    if (!isLocalhost) {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+    }
+    elements.leadMagnetForm.hidden = true;
+    elements.leadUnlocked.hidden = false;
+  } catch {
+    elements.leadSubmitBtn.disabled = false;
+    elements.leadSubmitBtn.textContent = "Unlock Free Starter Pack ($0)";
+    elements.leadFormStatus.textContent =
+      "Could not reach Netlify Forms right now—please try again in a moment.";
+    elements.leadFormStatus.hidden = false;
+  }
+}
+
+function downloadStarterPackFile() {
+  const blob = new Blob([STARTER_PACK_MARKDOWN], {
+    type: "text/markdown;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "pulse-workflow-starter-pack.md";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function copyStarterPackText() {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(STARTER_PACK_MARKDOWN);
+    }
+    elements.copyStarterPack.textContent = "Copied 3 Prompts!";
+  } catch {
+    elements.copyStarterPack.textContent = "Ready to copy";
+  }
 }
 
 async function copyInsightPermalink() {
@@ -767,12 +985,17 @@ async function loadFeed() {
         : [];
 
     state.items = rawItems.map(normalizeFeedItem);
+    state.storefront =
+      payload?.storefront && typeof payload.storefront === "object"
+        ? payload.storefront
+        : null;
     state.lastSynced =
       typeof payload?.last_automated_sync === "string"
         ? payload.last_automated_sync
         : null;
   } catch {
     state.items = [];
+    state.storefront = null;
     state.lastSynced = null;
     state.loadError = true;
   }
@@ -780,6 +1003,7 @@ async function loadFeed() {
   updateMetrics();
   renderCategoryPills();
   renderFeed();
+  renderStorefrontTiers();
 
   const hashId = window.location.hash.replace(/^#/, "");
   if (hashId) {
@@ -855,6 +1079,15 @@ function bindEvents() {
   elements.modalCopy.addEventListener("click", copyInsightPermalink);
   elements.modalCopySnippet.addEventListener("click", copyFreeSnippet);
   elements.modalKitAction.addEventListener("click", handleKitActionClick);
+  elements.modalVaultJump.addEventListener("click", () => {
+    closeInsightModal();
+    document
+      .getElementById("storefront-section")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+  elements.leadMagnetForm.addEventListener("submit", handleLeadMagnetSubmit);
+  elements.downloadStarterPack.addEventListener("click", downloadStarterPackFile);
+  elements.copyStarterPack.addEventListener("click", copyStarterPackText);
 
   elements.modal.addEventListener("click", (event) => {
     if (event.target === elements.modal) {
