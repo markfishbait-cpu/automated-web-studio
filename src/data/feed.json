@@ -1,136 +1,388 @@
 {
-  "last_automated_sync": "2026-12-05T18:05:00Z",
+  "last_automated_sync": "2026-12-05T21:00:00Z",
   "items": [
     {
-      "id": "insight-001",
-      "title": "Long-Horizon Agent Loops: Verification Gates Over Prompt Tweaks",
-      "summary": "Teams shipping autonomous coding workflows are seeing 3x higher merge rates by pairing multi-agent roles with deterministic browser and schema verification gates.",
-      "details": "Rather than relying on ever-longer system prompts, high-reliability engineering teams split planning, implementation, browser QA, and release checks into specialized roles. Each stage emits a verifiable artifact before handing off to the next.\n\nIn production static web pipelines, adding an automated DOM and console-error gate before commit prevents silent CSS regressions, broken JSON feeds, and missing asset references from ever reaching main.",
-      "category": "Agentic Systems",
-      "updated_at": "2026-12-05T16:40:00Z",
+      "id": "playbook-001",
+      "title": "Friday Client KPI Brief Generator",
+      "summary": "Turn GA4, ad spend, and sprint notes into a crisp executive Friday client email with Red/Amber/Green health flags and a 2-click human approval gate.",
+      "category": "Weekly Client Reporting",
+      "updated_at": "2026-12-05T20:45:00Z",
       "read_time_min": 5,
-      "tags": ["agents", "qa-automation", "reliability"],
-      "featured": true
+      "tags": ["client-reporting", "kpi-digest", "prompt-template"],
+      "featured": true,
+      "time_saved": "90 min → 6 min",
+      "bottleneck": {
+        "before_metric": "90 min / client / week",
+        "after_metric": "6 min human review",
+        "pain": "Pulling analytics from 3 dashboards and writing a Friday client update takes 90 minutes and is easy to forget."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Friday 08:30 cron schedule or manual /report webhook" },
+        { "stage": "Source of Truth", "detail": "GA4 metrics + Stripe/Ad Spend + Notion sprint board JSON" },
+        { "stage": "AI Processing Step", "detail": "KPI variance synthesis & executive narrative prompt" },
+        { "stage": "Human Review Gate", "detail": "Draft routed to Slack/Email for 2-minute consultant sign-off" },
+        { "stage": "Final Output", "detail": "Client-ready Friday email brief + archived Markdown log" }
+      ],
+      "walkthrough": {
+        "logic": "Normalize raw numbers from all three dashboards into one compact JSON payload before calling the model. Enforce strict Red/Amber/Green thresholds in the system prompt so the AI flags drops honestly instead of hallucinating spin, and always stop at a human review gate before anything reaches a client inbox.",
+        "snippet_label": "Free Working Prompt — Executive Friday Client Brief",
+        "snippet_lang": "prompt",
+        "snippet": "ROLE: Senior Agency Account Strategist writing a concise Friday update.\nINPUT: {{weekly_metrics_json}}\n\nRULES:\n1. Open with a 1-sentence Status Verdict: [GREEN | AMBER | RED] based on week-over-week conversion delta.\n2. Bullet the top 3 KPIs with exact numbers and % change (no filler adjectives).\n3. List 2 wins shipped this week and 1 clear risk or blocker.\n4. Close with 3 concrete next-week priorities and any single decision needed from the client.\n5. Keep total length under 220 words. Never invent missing metrics—mark missing fields as [DATA PENDING]."
+      },
+      "upgrade_kit": {
+        "name": "Weekly Client Reporting Execution Kit",
+        "price": "$39 one-time",
+        "tagline": "Drop-in multi-file automation kit with live dashboard connectors, fallback guards, and client approval routing.",
+        "deliverables": [
+          "GA4, Meta Ads & Notion JSON normalizer scripts with missing-metric edge-case handling",
+          "Import-ready YAML & JSON workflow blueprints (Make, n8n & GitHub Actions)",
+          "Human-in-the-loop Slack & Gmail approval gate templates",
+          "15-minute agency onboarding & white-label setup guide"
+        ],
+        "cta_label": "Get the Complete Reporting Kit — $39",
+        "cta_url": ""
+      }
     },
     {
-      "id": "insight-002",
-      "title": "Reasoning-Time Compute Scaling Hits Sub-Second Edge Budgets",
-      "summary": "Quantized speculative decoding and dynamic thinking budgets allow frontier models to match deep-reasoning accuracy while keeping interactive latency under 700ms.",
-      "details": "Adaptive compute routing lets inference engines allocate minimal tokens to straightforward classification tasks while reserving deeper chains of thought for architecture, debugging, and synthesis.\n\nCombined with KV-cache prefix reuse across shared project context, engineering teams can run continuous analysis loops at a fraction of prior token overhead.",
-      "category": "AI Models",
-      "updated_at": "2026-12-05T14:15:00Z",
-      "read_time_min": 4,
-      "tags": ["inference", "latency", "reasoning"],
-      "featured": false
-    },
-    {
-      "id": "insight-003",
-      "title": "Zero-Dependency ES Modules Are Quietly Winning Content Hubs",
-      "summary": "Modern CSS Grid, native dialog elements, and vanilla ES6+ modules eliminate entire bundler toolchains while delivering near-instant Time to Interactive.",
-      "details": "For editorial hubs, documentation portals, and data-driven dashboards, browser-native APIs now cover layout, modals, scoping, and reactive DOM updates cleanly without framework hydration overhead.\n\nEliminating node_modules from static publishing pipelines also cuts CI build times to milliseconds and removes supply-chain churn from scheduled automated deployments.",
-      "category": "Web Platform",
-      "updated_at": "2026-12-05T11:30:00Z",
-      "read_time_min": 4,
-      "tags": ["vanilla-js", "css-grid", "performance"],
-      "featured": false
-    },
-    {
-      "id": "insight-004",
-      "title": "Declarative Security Headers at the Edge With Static Configs",
-      "summary": "Enforcing strict X-Frame-Options, nosniff, and Referrer-Policy headers directly in netlify.toml hardens static deployments with zero runtime server code.",
-      "details": "Static sites are often treated as low-risk, yet clickjacking, MIME sniffing, and referrer leakage remain common audit findings when default CDN headers are left unconfigured.\n\nCodifying response headers alongside build validation commands ensures every preview deploy and production release inherits the exact same baseline security posture.",
-      "category": "Cloud & Infra",
-      "updated_at": "2026-12-04T20:10:00Z",
-      "read_time_min": 3,
-      "tags": ["security", "edge", "netlify"],
-      "featured": false
-    },
-    {
-      "id": "insight-005",
-      "title": "Multimodal Context Windows Transform Visual Regression Testing",
-      "summary": "Vision-enabled QA agents can now inspect desktop and mobile viewports simultaneously to catch overflow, contrast, and alignment defects missed by DOM assertions.",
-      "details": "Traditional end-to-end tests assert that an element exists, not that it remains readable on a 390px mobile screen without clipping adjacent controls.\n\nPairing programmatic layout metrics like scrollWidth comparisons with live browser inspection closes the gap between functional correctness and visual craft.",
-      "category": "Agentic Systems",
-      "updated_at": "2026-12-04T15:45:00Z",
+      "id": "playbook-002",
+      "title": "Inbound Lead Qualifier & CRM Triage Router",
+      "summary": "Score every website inquiry against budget, timeline, and service fit in seconds—routing high-fit prospects to booking links and polite declines to templates.",
+      "category": "Lead Intake Triage",
+      "updated_at": "2026-12-05T19:30:00Z",
       "read_time_min": 5,
-      "tags": ["browser-qa", "multimodal", "responsive"],
-      "featured": false
+      "tags": ["lead-triage", "json-schema", "crm-routing"],
+      "featured": false,
+      "time_saved": "3 hrs/wk → 10 min/wk",
+      "bottleneck": {
+        "before_metric": "3+ hrs / week vetting leads",
+        "after_metric": "10 min triage review",
+        "pain": "Manually reading 15–20 vague inquiry emails a week wastes 3+ hours on unqualified discovery calls that never convert."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Netlify Forms / Tally / Gmail inquiry webhook" },
+        { "stage": "Source of Truth", "detail": "ICP rubric + minimum retainer floor + active capacity table" },
+        { "stage": "AI Processing Step", "detail": "Strict JSON lead-scoring classifier & tailored reply drafter" },
+        { "stage": "Human Review Gate", "detail": "Tier-A & edge-case leads flagged in inbox before reply sends" },
+        { "stage": "Final Output", "detail": "CRM record tagged (A/B/C) + personalized reply draft ready" }
+      ],
+      "walkthrough": {
+        "logic": "Never ask an LLM to 'decide if this is a good lead' in free text. Bind the model to a deterministic JSON scoring schema anchored to your minimum engagement budget, target start window, and service catalog so routing rules remain 100% predictable.",
+        "snippet_label": "Free Working Config — Strict Lead Triage JSON Schema",
+        "snippet_lang": "json",
+        "snippet": "{\n  \"rubric\": {\n    \"min_budget_usd\": 4000,\n    \"core_services\": [\"ai-workflows\", \"web-automation\", \"analytics\"]\n  },\n  \"output_schema\": {\n    \"fit_tier\": \"A_BOOK_CALL | B_ASK_CLARIFYING | C_POLITE_DECLINE\",\n    \"confidence\": \"0.0_to_1.0\",\n    \"detected_budget\": \"string_or_unknown\",\n    \"missing_info_questions\": [\"max 2 concise questions\"],\n    \"draft_reply\": \"under 110 words, warm consultant tone\"\n  }\n}"
+      },
+      "upgrade_kit": {
+        "name": "Lead Intake & Triage Router Kit",
+        "price": "$49 one-time",
+        "tagline": "Complete intake classifier, spam/edge-case filter, CRM sync blueprints, and 3-tier reply library.",
+        "deliverables": [
+          "Strict-schema classification prompts + spam/incomplete-form fallback logic",
+          "JSON/YAML blueprints for Netlify Forms, HubSpot, Notion CRM & Gmail",
+          "Calendly handoff & polite referral decline templates",
+          "Step-by-step calibration guide to tune your ICP score thresholds"
+        ],
+        "cta_label": "Get the Lead Triage Kit — $49",
+        "cta_url": ""
+      }
     },
     {
-      "id": "insight-006",
-      "title": "Structured JSON Outputs Become the Backbone of Content Ops",
-      "summary": "Schema-validated JSON feeds let scheduled CI pipelines refresh live sites nightly without risking malformed markup or layout breakage.",
-      "details": "Decoupling editorial data from presentation templates enables automated jobs to append insights, refresh ISO timestamps, and validate syntax via lightweight standard-library checks before committing.\n\nWhen the frontend renders defensively against empty arrays or missing optional keys, content pipelines stay resilient even during upstream outages.",
-      "category": "Cloud & Infra",
-      "updated_at": "2026-12-03T18:20:00Z",
-      "read_time_min": 4,
-      "tags": ["ci-cd", "json-schema", "automation"],
-      "featured": false
-    },
-    {
-      "id": "insight-007",
-      "title": "Small Specialist Models Outperform Monoliths on Local Tool Routing",
-      "summary": "Domain-tuned compact models trained on strict tool-call grammars achieve 99%+ schema adherence at a tenth of the compute cost.",
-      "details": "Routing user intent to the right tool or workflow rarely requires frontier general knowledge. Compact specialists excel when paired with well-scoped tool descriptions and clear error feedback.\n\nHybrid architectures increasingly pair fast routing tiers for triage with high-reasoning models strictly for synthesis and complex architectural decisions.",
-      "category": "AI Models",
-      "updated_at": "2026-12-02T22:05:00Z",
+      "id": "playbook-003",
+      "title": "Discovery Call Notes to Scoped SOW & 3-Tier Proposal",
+      "summary": "Convert raw call transcripts into a scope-protected Statement of Work with explicit exclusions, milestones, and Good/Better/Best pricing tiers.",
+      "category": "Proposal Drafting",
+      "updated_at": "2026-12-05T17:15:00Z",
       "read_time_min": 6,
-      "tags": ["small-models", "tool-calling", "efficiency"],
-      "featured": false
+      "tags": ["proposals", "sow", "pricing-tiers"],
+      "featured": false,
+      "time_saved": "2.5 hrs → 15 min",
+      "bottleneck": {
+        "before_metric": "150 min / proposal",
+        "after_metric": "15 min final polish",
+        "pain": "Translating messy discovery call notes into a scope-protected proposal and 3-tier pricing table takes 2.5 hours per prospect—delaying follow-up when momentum is highest."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Transcript uploaded to /proposals/intake folder or CRM stage change" },
+        { "stage": "Source of Truth", "detail": "Call transcript + Agency rate card + reusable SOW clauses" },
+        { "stage": "AI Processing Step", "detail": "Deliverable extraction, exclusion guardrails & 3-tier pricing draft" },
+        { "stage": "Human Review Gate", "detail": "Consultant verifies margins, timeline dates & legal terms" },
+        { "stage": "Final Output", "detail": "Structured Markdown/Doc proposal ready for e-signature" }
+      ],
+      "walkthrough": {
+        "logic": "Feed both the discovery transcript and your fixed rate-card constraints together. Instruct the model to generate an explicit 'Out of Scope' section alongside every deliverable so vague client wishes never turn into unpaid weekend work.",
+        "snippet_label": "Free Working Prompt — Scope-Protected 3-Tier Proposal",
+        "snippet_lang": "prompt",
+        "snippet": "ROLE: Principal Independent Consultant drafting a Statement of Work.\nTRANSCRIPT: {{discovery_transcript}}\nRATE_CARD: {{rate_card_yaml}}\n\nGENERATE:\n1. Executive Problem Mirror (3 sentences echoing client's exact words).\n2. 3 Options Table: Core Fix (1x), Growth System (1.6x, Recommended), Full Retainer (2.4x).\n3. Concrete Deliverables list with measurable acceptance criteria.\n4. Explicit 'Out of Scope & Assumptions' (minimum 5 guardrails).\n5. Flag every pricing assumption requiring human confirmation with [VERIFY]."
+      },
+      "upgrade_kit": {
+        "name": "Proposal & SOW Engine Execution Kit",
+        "price": "$59 one-time",
+        "tagline": "End-to-end transcript-to-proposal pipeline with rate-card YAML, scope-guardrail clauses, and Doc/PDF export.",
+        "deliverables": [
+          "Modular rate-card YAML & scope-protection clause library",
+          "Multi-step prompt chain separating discovery audit from pricing math",
+          "Edge-case handlers for ambiguous timelines and multi-stakeholder calls",
+          "Google Docs / PandaDoc / Markdown-to-PDF export blueprint & setup guide"
+        ],
+        "cta_label": "Get the Proposal Engine Kit — $59",
+        "cta_url": ""
+      }
     },
     {
-      "id": "insight-008",
-      "title": "Accessible Dark Mode: Designing Beyond Pure Black Surfaces",
-      "summary": "Layered obsidian palettes, calibrated surface elevation, and high-contrast focus rings reduce eye strain while preserving WCAG AA readability.",
-      "details": "Pure #000000 backgrounds paired with pure #FFFFFF text create harsh halation for many readers. Modern dark interfaces rely on deep slate-obsidian tones separated by subtle translucent borders.\n\nCombining semantic HTML landmarks, roving keyboard focus, and aria-live announcements ensures power users and assistive technologies navigate filtered feeds effortlessly.",
-      "category": "Web Platform",
-      "updated_at": "2026-12-01T13:50:00Z",
+      "id": "playbook-004",
+      "title": "Escalating Overdue Invoice Follow-Up Engine",
+      "summary": "Monitor unpaid retainers and draft tactful, relationship-safe Day 3, Day 10, and Day 21 payment reminders with one-click consultant sign-off.",
+      "category": "Invoice Follow-Up",
+      "updated_at": "2026-12-05T15:10:00Z",
       "read_time_min": 4,
-      "tags": ["accessibility", "dark-mode", "design-systems"],
-      "featured": false
+      "tags": ["invoicing", "cash-flow", "follow-up"],
+      "featured": false,
+      "time_saved": "50 min/wk → 4 min/wk",
+      "bottleneck": {
+        "before_metric": "50 min / week chasing AR",
+        "after_metric": "4 min batch approval",
+        "pain": "Checking overdue invoices across spreadsheets and writing polite Day 3, Day 10, and Day 21 follow-ups takes 50 awkward minutes a week—so solo consultants put it off and hurt cash flow."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Daily 09:00 UTC overdue invoice ledger scan" },
+        { "stage": "Source of Truth", "detail": "Stripe / QuickBooks / FreshBooks open invoice status JSON" },
+        { "stage": "AI Processing Step", "detail": "Tone-calibrated Day 3 / Day 10 / Day 21 reminder generator" },
+        { "stage": "Human Review Gate", "detail": "Consultant approves draft (pauses instantly if client already emailed)" },
+        { "stage": "Final Output", "detail": "Threaded follow-up email with direct payment link + AR log" }
+      ],
+      "walkthrough": {
+        "logic": "Drive escalation strictly from deterministic day-bucket rules in YAML rather than letting the AI guess urgency. Always inject the invoice number, exact amount, and payment URL from your billing source of truth, and require human approval before Day 10+ firm reminders go out.",
+        "snippet_label": "Free Working Config — Escalation Tone Rules (YAML)",
+        "snippet_lang": "yaml",
+        "snippet": "escalation_tiers:\n  day_3:\n    tone: \"warm_helpful\"\n    goal: \"Confirm invoice receipt and surface payment link\"\n    require_approval: false\n  day_10:\n    tone: \"clear_professional\"\n    goal: \"Request concrete payment date from AP contact\"\n    require_approval: true\n  day_21:\n    tone: \"firm_pause_notice\"\n    goal: \"Note 48-hour deliverable pause per MSA section 4\"\n    require_approval: true"
+      },
+      "upgrade_kit": {
+        "name": "Cash-Flow Recovery Follow-Up Kit",
+        "price": "$39 one-time",
+        "tagline": "Automated AR scanner, tone-tested email templates, client-reply pause guards, and Stripe/FreshBooks blueprints.",
+        "deliverables": [
+          "Stripe, QuickBooks & CSV invoice-aging normalizer + partial-payment edge handling",
+          "YAML escalation rules & 9 relationship-safe prompt templates",
+          "Auto-pause safety guard when an unread client thread is detected",
+          "Complete setup walkthrough with Gmail & Slack approval buttons"
+        ],
+        "cta_label": "Get the Invoice Follow-Up Kit — $39",
+        "cta_url": ""
+      }
     },
     {
-      "id": "insight-009",
-      "title": "Synthetic Evaluation Suites Catch Drift Before Model Upgrades",
-      "summary": "Automated golden datasets paired with rubric-based scoring let teams validate new model checkpoints against real repository tasks in minutes.",
-      "details": "Model upgrades can subtly alter formatting preferences, tool invocation order, or edge-case conservatism. Static benchmark leaderboards rarely capture workspace-specific conventions.\n\nMaintaining a compact suite of task-focused regression checks turns model transitions from risky guesswork into repeatable engineering releases.",
-      "category": "AI Models",
-      "updated_at": "2026-11-30T09:15:00Z",
+      "id": "playbook-005",
+      "title": "Async Loom-to-Client Monday Status Digest",
+      "summary": "Transcribe weekly internal standup Looms and synthesize a clean, client-safe Monday progress memo stripped of internal jargon.",
+      "category": "Weekly Client Reporting",
+      "updated_at": "2026-12-04T18:20:00Z",
+      "read_time_min": 4,
+      "tags": ["async-ops", "transcripts", "retainers"],
+      "featured": false,
+      "time_saved": "45 min → 4 min",
+      "bottleneck": {
+        "before_metric": "45 min / account",
+        "after_metric": "4 min quick scan",
+        "pain": "Turning raw project walkthrough recordings and Slack threads into a polished Monday client update takes 45 minutes per retainer account."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "New video transcript added to project folder" },
+        { "stage": "Source of Truth", "detail": "Transcript text + active client milestone checklist" },
+        { "stage": "AI Processing Step", "detail": "Jargon scrubber & 3-section client digest synthesizer" },
+        { "stage": "Human Review Gate", "detail": "Side-by-side internal-vs-client diff check" },
+        { "stage": "Final Output", "detail": "Client portal update + Monday morning email draft" }
+      ],
+      "walkthrough": {
+        "logic": "Run a two-pass filter: first extract completed milestones and open client dependencies against the project checklist, then rewrite all internal technical chatter into business outcomes with zero leaked internal cost or tooling notes.",
+        "snippet_label": "Free Working Prompt — Client-Safe Progress Scrubber",
+        "snippet_lang": "prompt",
+        "snippet": "TASK: Convert raw contractor notes into a client-safe Monday digest.\nSTRICT PRIVACY FILTER: Strip internal hourly estimates, tool complaints, and unapproved scope ideas.\n\nOUTPUT SECTIONS:\n- Shipped Since Last Update (max 4 outcome bullets)\n- In Progress This Week (with target dates)\n- Waiting On You (numbered list with owner + due date, or 'Nothing needed this week')"
+      },
+      "upgrade_kit": {
+        "name": "Async Retainer Digest Kit",
+        "price": "$29 one-time",
+        "tagline": "Transcript watcher, privacy-redaction guardrails, and Notion/Email client update blueprints.",
+        "deliverables": [
+          "Loom/Whisper transcript parser with PII & internal-rate redaction guard",
+          "JSON/YAML blueprints for Notion client portals & Gmail drafts",
+          "Multi-client routing config for managing 5–15 active retainers",
+          "10-minute setup checklist and sample test transcripts"
+        ],
+        "cta_label": "Get the Async Digest Kit — $29",
+        "cta_url": ""
+      }
+    },
+    {
+      "id": "playbook-006",
+      "title": "Pre-Call Prospect Research Dossier Builder",
+      "summary": "Automatically assemble a 1-page briefing on every booked lead's positioning, website friction points, and tailored discovery questions before you join the call.",
+      "category": "Lead Intake Triage",
+      "updated_at": "2026-12-04T14:00:00Z",
       "read_time_min": 5,
-      "tags": ["evals", "benchmarks", "mlops"],
-      "featured": false
+      "tags": ["sales-prep", "discovery", "enrichment"],
+      "featured": false,
+      "time_saved": "35 min → 3 min",
+      "bottleneck": {
+        "before_metric": "35 min / sales call",
+        "after_metric": "3 min pre-call read",
+        "pain": "Scrambling to audit a prospect's site, pricing page, and intake answers right before a discovery call takes 35 minutes and still leaves awkward blind spots."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Calendly / Cal.com new discovery booking webhook" },
+        { "stage": "Source of Truth", "detail": "Booking form answers + prospect homepage/pricing copy" },
+        { "stage": "AI Processing Step", "detail": "Offer analysis + 5 high-leverage diagnostic call questions" },
+        { "stage": "Human Review Gate", "detail": "Consultant skims 1-page brief 15 min before call" },
+        { "stage": "Final Output", "detail": "Notion/Slack pre-call dossier card attached to calendar event" }
+      ],
+      "walkthrough": {
+        "logic": "Restrict synthesis strictly to the prospect's own public pages and booking responses so the brief never invents company history. Ask for 5 specific diagnostic questions tied to visible bottlenecks rather than generic icebreakers.",
+        "snippet_label": "Free Working Prompt — 1-Page Discovery Dossier",
+        "snippet_lang": "prompt",
+        "snippet": "INPUT: {{booking_form_json}} + {{public_site_copy}}\n\nBUILD A 1-PAGE PRE-CALL BRIEF:\n1. Business Model Snapshot (target buyer, offer, apparent price point).\n2. 3 Observable Workflow or Conversion Friction Points (cite exact copy).\n3. 5 High-Trust Diagnostic Questions to ask on the call.\n4. Red Flags or Scope Risks to clarify early.\nConstraint: If a detail is not in the input, write 'Not stated—ask on call'."
+      },
+      "upgrade_kit": {
+        "name": "Pre-Call Research Dossier Kit",
+        "price": "$39 one-time",
+        "tagline": "Cal.com/Calendly webhook workflow that drops a vetted research brief into Slack and Notion 10 minutes after booking.",
+        "deliverables": [
+          "Booking webhook parser + URL fetch timeout & fallback handlers",
+          "n8n / Make JSON blueprints with Notion & Slack formatting",
+          "Customizable diagnostic prompt packs (Dev, Design, Growth & AI agencies)",
+          "Setup guide with sample prospect payloads"
+        ],
+        "cta_label": "Get the Research Dossier Kit — $39",
+        "cta_url": ""
+      }
+    },
+    {
+      "id": "playbook-007",
+      "title": "Scope-Creep Detector & Tactful Change Order Drafter",
+      "summary": "Compare new client requests against the signed SOW and draft a calm, relationship-preserving change order with price and timeline impact in under 3 minutes.",
+      "category": "Proposal Drafting",
+      "updated_at": "2026-12-03T16:40:00Z",
+      "read_time_min": 4,
+      "tags": ["scope-shield", "change-order", "margins"],
+      "featured": false,
+      "time_saved": "40 min → 3 min",
+      "bottleneck": {
+        "before_metric": "40 min + lost margin",
+        "after_metric": "3 min approval",
+        "pain": "Drafting tactful out-of-scope pushback emails and change orders takes 40 stressful minutes—so freelance consultants often absorb free work that destroys effective hourly rates."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Client request forwarded or pasted into /scope-check" },
+        { "stage": "Source of Truth", "detail": "Signed SOW exclusions + fixed hourly/add-on rate table" },
+        { "stage": "AI Processing Step", "detail": "In-scope vs. out-of-scope diff + 2-option change order draft" },
+        { "stage": "Human Review Gate", "detail": "Consultant chooses 'Yes + Add-On' or 'Swap Priority' option" },
+        { "stage": "Final Output", "detail": "Warm client reply + itemized Change Order summary" }
+      ],
+      "walkthrough": {
+        "logic": "Anchor every change order to a collaborative 'Yes, and here are two clean paths' framing—either add the scoped fee/days or swap out an equal lower-priority deliverable from the current sprint.",
+        "snippet_label": "Free Working Prompt — Collaborative Change Order Reply",
+        "snippet_lang": "prompt",
+        "snippet": "SOW_SUMMARY: {{signed_sow_deliverables}}\nCLIENT_REQUEST: {{new_request_text}}\nADDON_RATE: {{hourly_or_unit_rate}}\n\nOUTPUT:\n1. Verdict: [IN_SCOPE | OUT_OF_SCOPE] citing the exact SOW clause.\n2. If OUT_OF_SCOPE, draft a warm email offering:\n   - Option A: Add as Change Order (+$X, +Y business days)\n   - Option B: Swap out an equal-effort item from this week's sprint at $0 extra.\nTone: Collaborative partner, zero defensiveness."
+      },
+      "upgrade_kit": {
+        "name": "Scope-Shield Change Order Kit",
+        "price": "$29 one-time",
+        "tagline": "Instant SOW diff prompt suite, change-order templates, and Slack/Email automation blueprints.",
+        "deliverables": [
+          "SOW clause matcher + ambiguous-request clarification edge handler",
+          "5 battle-tested client reply tone presets (Enterprise to Startup)",
+          "Auto-numbered Change Order Markdown/PDF generator blueprint",
+          "Quick-start consultant playbook for protecting retainer margins"
+        ],
+        "cta_label": "Get the Scope-Shield Kit — $29",
+        "cta_url": ""
+      }
+    },
+    {
+      "id": "playbook-008",
+      "title": "Milestone Sign-Off to Instant Draft Invoice Trigger",
+      "summary": "Detect approved client milestones, map exact deliverables to contract line items, and stage a ready-to-send invoice draft the same hour work is accepted.",
+      "category": "Invoice Follow-Up",
+      "updated_at": "2026-12-02T13:15:00Z",
+      "read_time_min": 4,
+      "tags": ["billing", "milestones", "stripe"],
+      "featured": false,
+      "time_saved": "45 min + 7 days faster pay",
+      "bottleneck": {
+        "before_metric": "5–10 day billing lag",
+        "after_metric": "Same-hour invoice draft",
+        "pain": "Waiting to reconcile delivered milestones against contract terms and manually build invoice line items delays billing by a full week after work is done."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Milestone marked 'Client Approved' in Notion / Linear" },
+        { "stage": "Source of Truth", "detail": "Contract milestone schedule + billing contact JSON" },
+        { "stage": "AI Processing Step", "detail": "Line-item summary formatter & cover note generator" },
+        { "stage": "Human Review Gate", "detail": "Consultant verifies dollar amount before finalizing draft" },
+        { "stage": "Final Output", "detail": "Staged Stripe/QuickBooks invoice draft + thank-you cover note" }
+      ],
+      "walkthrough": {
+        "logic": "Never let an LLM calculate currency totals—pull exact cent amounts from your contract JSON and use the model solely to write a crisp, audit-friendly deliverable description and cover email referencing the approved milestone link.",
+        "snippet_label": "Free Working Config — Safe Milestone Billing Payload",
+        "snippet_lang": "json",
+        "snippet": "{\n  \"milestone_id\": \"ms-02-launch\",\n  \"approved_by\": \"client_sponsor\",\n  \"amount_cents\": 350000,\n  \"currency\": \"USD\",\n  \"payment_terms_days\": 14,\n  \"ai_scope\": \"format_line_item_summary_and_cover_note_only\",\n  \"auto_send_invoice\": false\n}"
+      },
+      "upgrade_kit": {
+        "name": "Milestone-to-Invoice Automation Kit",
+        "price": "$39 one-time",
+        "tagline": "Deterministic milestone billing blueprints with currency-safe JSON validation and Stripe draft staging.",
+        "deliverables": [
+          "Contract-to-invoice JSON mapper with strict integer-cent validation",
+          "Notion/Linear → Stripe & QuickBooks draft invoice blueprints",
+          "Duplicate-invoice prevention & split-retainer edge-case logic",
+          "Setup guide with webhook testing payloads"
+        ],
+        "cta_label": "Get the Milestone Billing Kit — $39",
+        "cta_url": ""
+      }
     },
     {
       "id": "partner-001",
-      "title": "Ship Atomic Static Deploys and PR Previews in Seconds With Netlify",
-      "summary": "Connect any Git repository for instant Deploy Previews, declarative security headers, and global edge caching with zero server maintenance.",
-      "details": "Modern static hubs thrive on fast, immutable releases. Netlify automatically builds every pull request into an isolated Deploy Preview URL so engineering and QA teams can verify layout, headers, and feed updates before merging to main.\n\nPair declarative netlify.toml headers with scheduled GitHub Actions to run a fully automated content and release pipeline on a single platform.",
-      "category": "Cloud & Infra",
-      "updated_at": "2026-12-05T15:30:00Z",
+      "title": "Deploy Client Portals & Webhook Forms With Zero Ops on Netlify",
+      "summary": "Host lightweight agency intake forms, static client reporting portals, and Deploy Previews with built-in security headers and zero server maintenance.",
+      "category": "Lead Intake Triage",
+      "updated_at": "2026-12-04T10:00:00Z",
       "read_time_min": 3,
-      "tags": ["netlify", "deploy-previews", "edge-cdn"],
+      "tags": ["netlify", "intake-forms", "hosting"],
       "featured": false,
+      "time_saved": "4 hrs setup → 10 min",
       "is_sponsored": true,
       "sponsor_name": "Netlify",
-      "affiliate_url": "https://www.netlify.com/?utm_source=pulse_insights&utm_medium=partner_card",
+      "affiliate_url": "https://www.netlify.com/?utm_source=pulse_playbooks&utm_medium=partner_card",
       "cta_label": "Explore Netlify",
-      "disclosure_text": "Sponsored partner — we may earn a commission through partner links at no extra cost to you."
-    },
-    {
-      "id": "partner-002",
-      "title": "Prototype Multimodal & Agentic Workflows Fast With the Gemini API",
-      "summary": "Build structured JSON pipelines, long-context document synthesis, and autonomous developer tools with Google's official Gemini API and SDKs.",
-      "details": "From nightly structured feed enrichment to real-time reasoning and multimodal QA, the Gemini API provides unified Python and TypeScript SDKs with strict schema output support.\n\nStart prototyping directly in Google AI Studio with generous developer tiers and seamless promotion into production CI pipelines via environment secrets.",
-      "category": "AI Models",
-      "updated_at": "2026-12-04T12:00:00Z",
-      "read_time_min": 3,
-      "tags": ["gemini-api", "sdk", "multimodal"],
-      "featured": false,
-      "is_sponsored": true,
-      "sponsor_name": "Google AI",
-      "affiliate_url": "https://ai.google.dev/?utm_source=pulse_insights&utm_medium=partner_card",
-      "cta_label": "Try Gemini API",
-      "disclosure_text": "Sponsored partner — partner links are clearly disclosed and never influence organic editorial coverage."
+      "disclosure_text": "Sponsored partner — we may earn a commission through partner links at no extra cost to you.",
+      "bottleneck": {
+        "before_metric": "4+ hrs infra setup",
+        "after_metric": "10 min Git deploy",
+        "pain": "Spinning up servers and webhook endpoints just to host agency lead-intake forms and client reporting microsites steals billable hours from solo consultants."
+      },
+      "architecture": [
+        { "stage": "Trigger", "detail": "Git push to main or client form submission" },
+        { "stage": "Source of Truth", "detail": "Repository src/ + declarative netlify.toml config" },
+        { "stage": "AI Processing Step", "detail": "Submission webhook routed to your triage/reporting workflow" },
+        { "stage": "Human Review Gate", "detail": "Isolated Deploy Preview URL checked before merge" },
+        { "stage": "Final Output", "detail": "Global CDN site with automatic TLS & security headers" }
+      ],
+      "walkthrough": {
+        "logic": "Drop a declarative netlify.toml file in your repo root to enforce JSON validation at build time and lock down clickjacking/MIME headers across every client portal and intake page without touching server config.",
+        "snippet_label": "Free Working Config — Agency Portal netlify.toml",
+        "snippet_lang": "toml",
+        "snippet": "[build]\n  publish = \"src\"\n  command = \"python3 -m json.tool src/data/feed.json > /dev/null\"\n\n[[headers]]\n  for = \"/*\"\n  [headers.values]\n    X-Frame-Options = \"DENY\"\n    X-Content-Type-Options = \"nosniff\"\n    Referrer-Policy = \"strict-origin-when-cross-origin\""
+      },
+      "upgrade_kit": {
+        "name": "Solo Agency Static Stack Starter",
+        "price": "Partner Tool",
+        "tagline": "Deploy intake forms, client hubs, and automated workflow frontends directly from Git with instant Deploy Previews.",
+        "deliverables": [
+          "Git-triggered atomic builds & isolated PR Deploy Previews",
+          "Built-in HTML form capture with webhook notifications",
+          "Declarative edge security headers via netlify.toml",
+          "Free starter tier suitable for solo consultant portals"
+        ],
+        "cta_label": "Explore Netlify",
+        "cta_url": "https://www.netlify.com/?utm_source=pulse_playbooks&utm_medium=partner_card"
+      }
     }
   ]
 }
