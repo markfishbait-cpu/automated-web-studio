@@ -1,5 +1,5 @@
 {
-  "last_automated_sync": "2026-12-05T21:20:00Z",
+  "last_automated_sync": "2026-12-05T21:43:00Z",
   "storefront": {
     "platform": "Ko-fi",
     "kofi_base_url": "",
@@ -40,7 +40,7 @@
         "cta_label": "Buy Single Kit on Ko-fi",
         "cta_type": "kofi",
         "kofi_path": "/shop",
-        "kofi_url": ""
+        "kofi_url": "https://ko-fi.com/s/e813c95b63"
       },
       {
         "id": "tier-department-vault",
@@ -122,7 +122,7 @@
           "Human-in-the-loop Slack & Gmail approval gate templates"
         ],
         "cta_label": "Get Single Kit on Ko-fi — $39",
-        "cta_url": ""
+        "cta_url": "https://ko-fi.com/s/e813c95b63"
       }
     },
     {
