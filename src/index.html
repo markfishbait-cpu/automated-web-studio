@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Sleek dark-mode AI & Tech Insights hub featuring live search, category filtering, and automated feed curation across AI models, agentic systems, cloud infrastructure, and the modern web platform.">
-  <title>Pulse — AI &amp; Tech Insights Hub</title>
+  <meta name="description" content="AI Workflow & Prompt Playbook Hub for Solo Agencies & Freelance Consultants. Interactive proof-of-concept workflows for weekly client reporting, lead intake triage, proposal drafting, and invoice follow-up—each with architecture diagrams, free working snippets, and complete execution kits.">
+  <title>Pulse Playbooks — AI Workflow &amp; Prompt Hub for Solo Agencies</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e131f'/%3E%3Cpath d='M6 17h4l3-8 5 14 3-6h5' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./css/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Pulse — AI & Tech Insights Hub",
-    "description": "Curated AI & Tech Insights hub covering frontier AI models, agentic systems, cloud infrastructure, and modern web engineering.",
-    "dateModified": "2026-12-05T18:05:00Z"
+    "name": "Pulse Playbooks — AI Workflow & Prompt Hub for Solo Agencies & Freelance Consultants",
+    "description": "Interactive proof-of-concept AI workflows, architecture diagrams, free copyable prompt/config snippets, and turnkey execution kits for weekly client reporting, lead intake triage, proposal drafting, and invoice follow-up.",
+    "dateModified": "2026-12-05T21:20:00Z"
   }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#insights-section">Skip to insights</a>
+  <a class="skip-link" href="#insights-section">Skip to playbooks</a>
 
   <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -32,14 +32,20 @@
           </svg>
         </span>
         <div>
-          <span class="brand-name">PULSE</span>
-          <span class="brand-tag">AI &amp; Tech Insights</span>
+          <span class="brand-name">PULSE PLAYBOOKS</span>
+          <span class="brand-tag">AI Workflows for Solo Agencies &amp; Consultants</span>
         </div>
       </div>
 
+      <nav class="header-nav" aria-label="Primary sections">
+        <a class="nav-link" href="#insights-section">Playbooks</a>
+        <a class="nav-link" href="#storefront-section">Ko-fi Kits</a>
+        <a class="nav-link nav-link--accent" href="#lead-magnet-section">Free Starter Pack</a>
+      </nav>
+
       <div class="sync-pill" id="sync-status" aria-live="polite">
         <span class="sync-dot" aria-hidden="true"></span>
-        <span id="sync-label">Syncing feed…</span>
+        <span id="sync-label">Syncing playbooks…</span>
       </div>
     </div>
   </header>
@@ -47,43 +53,43 @@
   <main class="container main-content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Autonomous Signal Feed</p>
-        <h1 id="hero-title">Sharp engineering briefs on AI systems &amp; modern tech.</h1>
+        <p class="eyebrow">AI Workflow &amp; Prompt Playbook Hub</p>
+        <h1 id="hero-title">Interactive workflow proofs of concept for solo agencies &amp; freelance consultants.</h1>
         <p class="hero-subtitle">
-          Curated technical insights dynamically powered by <code>src/data/feed.json</code>. Filter by discipline, search in real time, and inspect full briefs without leaving your keyboard.
+          Every playbook tackles one high-friction consulting bottleneck—weekly client reporting, lead intake triage, proposal drafting, or invoice follow-up—using the same 4-part blueprint: <strong>The Bottleneck</strong>, <strong>Architecture Diagram</strong>, <strong>Free Working Snippet</strong>, and the <strong>Complete Execution Kit</strong>.
         </p>
       </div>
 
-      <dl class="hero-metrics" aria-label="Feed metrics">
+      <dl class="hero-metrics" aria-label="Playbook hub metrics">
         <div class="metric-card">
-          <dt>Total Briefs</dt>
+          <dt>Playbooks</dt>
           <dd id="metric-total">—</dd>
         </div>
         <div class="metric-card">
-          <dt>Categories</dt>
+          <dt>Ops Pillars</dt>
           <dd id="metric-categories">—</dd>
         </div>
         <div class="metric-card">
-          <dt>Avg Read</dt>
-          <dd id="metric-readtime">—</dd>
+          <dt>Paid Kits</dt>
+          <dd id="metric-kits">—</dd>
         </div>
       </dl>
     </section>
 
-    <section class="controls-bar" aria-label="Filter and search insights">
+    <section class="controls-bar" aria-label="Filter and search workflow playbooks">
       <div class="controls-top">
         <div class="search-field">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <label class="sr-only" for="search-input">Search insights by title, summary, category, or tag</label>
+          <label class="sr-only" for="search-input">Search playbooks by workflow, bottleneck, tool, or tag</label>
           <input
             id="search-input"
             type="search"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Search insights, tags, or topics…"
+            placeholder="Search workflows, prompts, bottlenecks, or kits…"
           >
           <button
             id="search-clear"
@@ -114,13 +120,13 @@
         id="category-filters"
         class="category-filters"
         role="group"
-        aria-label="Filter insights by category"
+        aria-label="Filter playbooks by workflow pillar"
       ></div>
     </section>
 
     <section id="insights-section" class="insights-section" aria-labelledby="results-heading">
       <div class="results-bar">
-        <h2 id="results-heading" class="results-count" aria-live="polite">Loading insights…</h2>
+        <h2 id="results-heading" class="results-count" aria-live="polite">Loading playbooks…</h2>
         <button id="reset-filters-inline" class="text-btn" type="button" hidden>
           Reset filters
         </button>
@@ -133,7 +139,7 @@
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         <p>
-          <strong>Disclosure:</strong> Cards labeled <strong>Sponsored</strong> and outbound partner links may earn Pulse a commission at no extra cost to you. Organic insights remain editorially independent.
+          <strong>Disclosure:</strong> Every playbook includes a free working prompt or config snippet plus an optional paid execution kit. Cards labeled <strong>Sponsored</strong> and outbound partner links may earn a commission at no extra cost to you.
         </p>
       </aside>
 
@@ -150,17 +156,107 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </div>
-        <h3 id="feed-state-title">No matching insights</h3>
-        <p id="feed-state-message">Try adjusting your search query or selecting a different category.</p>
+        <h3 id="feed-state-title">No matching playbooks</h3>
+        <p id="feed-state-message">Try adjusting your search query or selecting a different workflow pillar.</p>
         <button id="feed-state-action" class="primary-btn" type="button">Reset filters</button>
+      </div>
+    </section>
+
+    <section id="storefront-section" class="storefront-section" aria-labelledby="storefront-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Direct Packaging &amp; Ko-fi Storefront</p>
+        <h2 id="storefront-heading">Start free, fix one bottleneck today, or deploy the full agency stack.</h2>
+        <p class="section-subtitle">
+          Sold directly through this site and Ko-fi—one-time digital bundles with zero SaaS lock-in, subscriptions, or complex billing overhead.
+        </p>
+      </div>
+
+      <div id="storefront-tiers" class="tiers-grid" aria-label="Playbook kit tiers"></div>
+      <p id="storefront-feedback" class="upgrade-feedback storefront-feedback" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section id="lead-magnet-section" class="lead-magnet-section" aria-labelledby="lead-magnet-heading">
+      <div class="lead-magnet-copy">
+        <span class="tier-badge tier-badge--free">Free Lead Magnet &middot; $0</span>
+        <h2 id="lead-magnet-heading">Get the 1-Page Workflow Architecture Checklist + 3 Core Starter Prompts.</h2>
+        <p>
+          Validate the system with a fast first win before buying a kit. Enter your email to unlock the checklist and copyable starter prompts immediately—plus download the Markdown starter pack.
+        </p>
+        <ul class="lead-magnet-bullets">
+          <li><strong>1-Page Architecture Checklist:</strong> Trigger &rarr; Source of Truth &rarr; AI Step &rarr; Human Review Gate &rarr; Output</li>
+          <li><strong>3 Core Starter Prompts:</strong> Friday Client KPI Brief, Strict JSON Lead Qualifier, and Scope-Creep Reply</li>
+          <li><strong>Zero Spam:</strong> Delivered cleanly via Netlify Forms; instant unlock right in your browser</li>
+        </ul>
+      </div>
+
+      <div class="lead-magnet-panel">
+        <form
+          id="lead-magnet-form"
+          name="lead-magnet"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="lead-magnet-form"
+        >
+          <input type="hidden" name="form-name" value="lead-magnet">
+          <input type="hidden" name="subject" value="New Free Lead Magnet signup on %{siteName}">
+          <p class="sr-only">
+            <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field"></label>
+          </p>
+
+          <div class="form-group">
+            <label for="lead-email">Work email</label>
+            <input
+              id="lead-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="you@soloagency.com"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="lead-focus">Biggest bottleneck right now</label>
+            <select id="lead-focus" name="workflow_focus">
+              <option value="Weekly Client Reporting">Weekly Client Reporting</option>
+              <option value="Lead Intake Triage">Lead Intake Triage</option>
+              <option value="Proposal Drafting">Proposal Drafting</option>
+              <option value="Invoice Follow-Up">Invoice Follow-Up</option>
+            </select>
+          </div>
+
+          <button id="lead-submit-btn" class="upgrade-cta-btn lead-submit-btn" type="submit">
+            Unlock Free Starter Pack ($0)
+          </button>
+          <p id="lead-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div id="lead-magnet-unlocked" class="lead-unlocked" hidden>
+          <div class="lead-unlocked-head">
+            <span class="timesaved-badge">Unlocked</span>
+            <h3>Your Free Starter Pack Is Ready</h3>
+          </div>
+          <ol class="checklist-preview">
+            <li><strong>Trigger:</strong> Pick one deterministic schedule or webhook (never run ad-hoc).</li>
+            <li><strong>Source of Truth:</strong> Normalize metrics, rate cards, or invoices into strict JSON first.</li>
+            <li><strong>AI Processing Step:</strong> Constrain output format, word count, and missing-data rules.</li>
+            <li><strong>Human Review Gate:</strong> Route drafts to Slack/Gmail for 2-minute sign-off before sending.</li>
+            <li><strong>Final Output:</strong> Archive every approved brief, proposal, or reminder automatically.</li>
+          </ol>
+          <div class="lead-unlocked-actions">
+            <button id="download-starter-pack" class="primary-btn" type="button">Download Starter Pack (.md)</button>
+            <button id="copy-starter-pack" class="secondary-btn" type="button">Copy 3 Starter Prompts</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Pulse AI &amp; Tech Insights Hub &middot; Zero-dependency HTML5, CSS &amp; ES6+.</p>
-      <p class="footer-shortcuts">Shortcuts: <kbd>/</kbd> Search &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> Categories &middot; <kbd>Esc</kbd> Clear / Close</p>
+      <p>Pulse Playbooks &middot; Interactive AI Workflow &amp; Prompt Proofs of Concept for Solo Agencies.</p>
+      <p class="footer-shortcuts">Shortcuts: <kbd>/</kbd> Search &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> Pillars &middot; <kbd>Esc</kbd> Clear / Close</p>
     </div>
   </footer>
 
@@ -169,10 +265,11 @@
       <header class="modal-header">
         <div class="modal-badges">
           <span id="modal-category" class="category-badge"></span>
+          <span id="modal-timesaved" class="timesaved-badge" hidden></span>
           <span id="modal-featured" class="featured-badge" hidden>Featured</span>
           <span id="modal-sponsored" class="sponsored-badge" hidden></span>
         </div>
-        <button id="modal-close" class="icon-btn" type="button" aria-label="Close insight details">
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close playbook proof of concept">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -188,9 +285,75 @@
           <span id="modal-readtime"></span>
         </div>
         <p id="modal-summary" class="modal-lead"></p>
-        <div id="modal-details" class="modal-details"></div>
+
+        <!-- Repeatable 4-Part Playbook Proof-of-Concept Template -->
+        <section id="modal-bottleneck-section" class="poc-section poc-bottleneck" aria-labelledby="poc-bottleneck-heading" hidden>
+          <div class="poc-section-head">
+            <span class="poc-step-num">01</span>
+            <h3 id="poc-bottleneck-heading">The Bottleneck (Before)</h3>
+          </div>
+          <p id="modal-bottleneck-pain" class="poc-pain-text"></p>
+          <div class="bottleneck-metrics">
+            <div class="metric-chip metric-chip--before">
+              <span class="metric-chip-label">Before</span>
+              <strong id="modal-metric-before"></strong>
+            </div>
+            <span class="metric-arrow" aria-hidden="true">&rarr;</span>
+            <div class="metric-chip metric-chip--after">
+              <span class="metric-chip-label">With Playbook</span>
+              <strong id="modal-metric-after"></strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="modal-architecture-section" class="poc-section poc-architecture" aria-labelledby="poc-arch-heading" hidden>
+          <div class="poc-section-head">
+            <span class="poc-step-num">02</span>
+            <h3 id="poc-arch-heading">The Architecture Diagram</h3>
+          </div>
+          <ol id="modal-architecture-flow" class="arch-flow" aria-label="5-stage workflow pipeline"></ol>
+        </section>
+
+        <section id="modal-walkthrough-section" class="poc-section poc-walkthrough" aria-labelledby="poc-walkthrough-heading" hidden>
+          <div class="poc-section-head">
+            <span class="poc-step-num">03</span>
+            <h3 id="poc-walkthrough-heading">The Walkthrough (Free Working Proof of Concept)</h3>
+          </div>
+          <p id="modal-walkthrough-logic" class="poc-logic-text"></p>
+          <div class="snippet-box">
+            <div class="snippet-toolbar">
+              <span id="modal-snippet-label" class="snippet-label"></span>
+              <button id="modal-copy-snippet" class="snippet-copy-btn" type="button">Copy snippet</button>
+            </div>
+            <pre class="snippet-pre"><code id="modal-snippet-code"></code></pre>
+          </div>
+        </section>
+
+        <section id="modal-upgrade-section" class="poc-section poc-upgrade" aria-labelledby="poc-upgrade-heading" hidden>
+          <div class="upgrade-top">
+            <div>
+              <div class="poc-section-head">
+                <span class="poc-step-num poc-step-num--upgrade">04</span>
+                <h3 id="poc-upgrade-heading">The Upgrade CTA</h3>
+              </div>
+              <h4 id="modal-kit-name" class="upgrade-kit-name"></h4>
+              <p id="modal-kit-tagline" class="upgrade-kit-tagline"></p>
+            </div>
+            <span id="modal-kit-price" class="upgrade-price-pill"></span>
+          </div>
+          <ul id="modal-kit-deliverables" class="upgrade-deliverables"></ul>
+          <div class="upgrade-actions">
+            <div class="upgrade-cta-row">
+              <a id="modal-kit-link" class="upgrade-cta-btn" target="_blank" rel="noopener noreferrer" hidden></a>
+              <button id="modal-kit-action" class="upgrade-cta-btn" type="button" hidden></button>
+              <button id="modal-vault-jump" class="secondary-btn" type="button">Or bundle in Vault ($59–$79) &rarr;</button>
+            </div>
+            <p id="modal-kit-feedback" class="upgrade-feedback" role="status" aria-live="polite" hidden></p>
+          </div>
+        </section>
+
         <p id="modal-disclosure" class="modal-disclosure" hidden></p>
-        <ul id="modal-tags" class="tag-list" aria-label="Insight tags"></ul>
+        <ul id="modal-tags" class="tag-list" aria-label="Playbook tags"></ul>
       </div>
 
       <footer class="modal-footer">
