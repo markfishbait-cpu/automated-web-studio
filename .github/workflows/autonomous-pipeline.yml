@@ -1,0 +1,52 @@
+name: Autonomous Website Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 6 * * *' # Runs daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-maintain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON data & HTML structure
+        run: |
+          python3 -m json.tool src/data/feed.json > /dev/null
+          test -f src/index.html
+          test -f src/js/app.js
+
+      - name: Autonomous Content Ops Update (Scheduled Only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 -c '
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+
+          with open("src/data/feed.json", "r") as f:
+              data = json.load(f)
+
+          data["last_automated_sync"] = datetime.now(timezone.utc).isoformat()
+          with open("src/data/feed.json", "w") as f:
+              json.dump(data, f, indent=2)
+          '
+
+      - name: Commit automated updates
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "antigravity-release-agent[bot]"
+          git config user.email "bot@users.noreply.github.com"
+          git add src/data/feed.json
+          git diff --staged --quiet || git commit -m "chore(auto): scheduled content ops sync"
+          git push
